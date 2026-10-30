@@ -166,9 +166,11 @@ func (board *Board) PawnDefends(sq int, attacker int8) int {
 }
 
 func (board *Board) Generate(capturesOnly bool) ([]Move, int) {
-	attention := &weight_table[board.sidetomove][(board.kings[1-board.sidetomove]%10-1)/2]
+	return board.generate(capturesOnly, make([]Move, 0, 64))
+}
 
-	moves := make([]Move, 0, 64)
+func (board *Board) generate(capturesOnly bool, moves []Move) ([]Move, int) {
+	attention := &weight_table[board.sidetomove][(board.kings[1-board.sidetomove]%10-1)/2]
 
 	advance := ADVANCES[board.sidetomove]
 	dynamicMobility := 0
@@ -514,7 +516,8 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 		}
 	}
 
-	moves, staticEval := board.Generate(depth <= 0)
+	var moveBuffer [256]Move
+	moves, staticEval := board.generate(depth <= 0, moveBuffer[:0])
 	evals[board.ply] = staticEval
 
 	improving := board.ply > 1 && staticEval > evals[board.ply-2]
