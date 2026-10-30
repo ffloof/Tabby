@@ -747,8 +747,14 @@ func main() {
 				fmt.Println("eval", e, "\n")
 			case "position":
 				uciBoard = FromFen(strings.Join(findAfter("fen", args)[0:4], " "))
+				repetition = nil
 				for _, movestr := range findAfter("moves", args) {
-					uciBoard = *(uciBoard.Apply(Move{int8(Parse(movestr[0:2])), int8(Parse(movestr[2:4]))}))
+					move := Move{int8(Parse(movestr[0:2])), int8(Parse(movestr[2:4]))}
+					repetition = append(repetition, uciBoard.Hash())
+					if uciBoard.squares[move.start] <= 3 || uciBoard.squares[move.end] != 0 {
+						repetition = nil // Positions before a pawn move or capture cannot recur.
+					}
+					uciBoard = *uciBoard.Apply(move)
 				}
 				uciBoard.ply = 0
 			case "go":
