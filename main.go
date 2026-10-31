@@ -605,6 +605,14 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 			continue
 		}
 
+		// Skip unpromising quiet piece moves, preserving checks and pawn moves.
+		if !pv && !board.inCheck && depth > 0 && depth <= 3 && bestScore > -9000 &&
+			board.squares[nextMove.end] == 0 && board.squares[nextMove.start]/2 != 1 &&
+			staticEval+100+100*depth <= alpha && history[1][board.squares[nextMove.start]][nextMove.end] <= 0 &&
+			!nextBoard.attacked(nextBoard.kings[nextBoard.sidetomove], board.sidetomove) {
+			continue
+		}
+
 		legals += 1
 
 		var score int
