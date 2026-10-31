@@ -363,6 +363,20 @@ func (board *Board) attacked(start int, attacker int8) bool {
 	return false
 }
 
+func (board *Board) pawnRecaptures(target int8) bool {
+	for _, offset := range []int{W, E} {
+		from := int(target) - ADVANCES[board.sidetomove] + offset
+		if board.squares[from] != 2+board.sidetomove {
+			continue
+		}
+		var reply Board
+		if board.play(Move{int8(from), target}, &reply) {
+			return true
+		}
+	}
+	return false
+}
+
 func (board *Board) Apply(move Move) *Board {
 	next := new(Board)
 	if !board.play(move, next) {
@@ -602,6 +616,14 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 		}
 
 		if !board.play(nextMove, &nextBoard) {
+			continue
+		}
+
+		// A legal pawn reply still wins material even if its pawn is recaptured.
+		if depth <= 0 && !pv && !board.inCheck && board.squares[nextMove.end] > 1 &&
+			e_material[board.squares[nextMove.start]/2] > e_material[board.squares[nextMove.end]/2]+e_material[1] &&
+			nextMove.end >= A8+S && nextMove.end <= H1+N &&
+			!nextBoard.attacked(nextBoard.kings[nextBoard.sidetomove], board.sidetomove) && nextBoard.pawnRecaptures(nextMove.end) {
 			continue
 		}
 
