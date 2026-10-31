@@ -520,13 +520,14 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 		}
 	}
 
-	// Weird Aspiration Window
+	// Widen failed aspiration windows before falling back to a full search.
 	if pv && tt.key == hash && alpha == -10000 && beta == 10000 && depth >= 8 {
 		cacheScore := int(tt.score)
-		// Could try depth based width
-		aspirationScore := alphabeta(board, cacheScore-20, cacheScore+20, depth, nullallowed)
-		if cacheScore-20 < aspirationScore && aspirationScore < cacheScore+20 {
-			return aspirationScore
+		for window := 20; window <= 320; window *= 2 {
+			aspirationScore := alphabeta(board, cacheScore-window, cacheScore+window, depth, nullallowed)
+			if cacheScore-window < aspirationScore && aspirationScore < cacheScore+window {
+				return aspirationScore
+			}
 		}
 	}
 
