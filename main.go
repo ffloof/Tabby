@@ -194,7 +194,7 @@ func (board *Board) generate(capturesOnly bool, moves []Move) ([]Move, int) {
 
 		mobValue := attention[i]
 		if piecetype == 1 {
-			if !capturesOnly && board.squares[i+advance] == 0 {
+			if (!capturesOnly || i+advance < A8+S || i+advance > H1+N) && board.squares[i+advance] == 0 {
 				moves = append(moves, Move{int8(i), int8(i + advance)})
 				if ((board.sidetomove == 1 && A1+N <= i) || (board.sidetomove == 0 && i <= H8+S)) && board.squares[i+advance+advance] == 0 {
 					moves = append(moves, Move{int8(i), int8(i + advance + advance)})
@@ -492,6 +492,10 @@ var table [hashsize]entry
 
 var history [2][14][128]int
 
+func (board *Board) quietPromotion(move Move) bool {
+	return board.squares[move.start]/2 == 1 && board.squares[move.end] == 0 && (move.end < A8+S || move.end > H1+N)
+}
+
 func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 	pv := beta-alpha != 1
 	nodes += 1
@@ -580,6 +584,9 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 		if tt.move.end == move.end && tt.move.start == move.start {
 			priorities[i] = 1_000_000_000
 		}
+		if depth <= 0 && board.quietPromotion(move) {
+			priorities[i] = 1_000_000_001 // Search new quiet promotions before delta can stop captures.
+		}
 	}
 
 	quietsLeft := ((depth*depth - 2*depth + 4) >> BOOL(!improving)) + 1
@@ -599,17 +606,18 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 		}
 
 		nextMove := moves[besti]
+		quietPromotion := depth <= 0 && board.quietPromotion(nextMove)
 
 		priorities[i], priorities[besti] = priorities[besti], priorities[i]
 		moves[i], moves[besti] = moves[besti], moves[i]
 
-		if depth <= 0 && !pv && !board.inCheck { // Delta pruning
+		if depth <= 0 && !pv && !board.inCheck && !quietPromotion { // Delta pruning
 			if staticEval+e_material[board.squares[nextMove.end]/2]+25 < alpha {
 				break
 			}
 		}
 
-		if !pv && !board.inCheck && board.squares[nextMove.end] == 0 && legals != 0 {
+		if !pv && !board.inCheck && board.squares[nextMove.end] == 0 && legals != 0 && !quietPromotion {
 			if quietsLeft <= 0 {
 				break
 			}
@@ -641,7 +649,11 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 		var score int
 
 		if legals == 1 || depth <= 0 {
-			score = -alphabeta(&nextBoard, -beta, -alpha, depth-1, true)
+			searchDepth := depth - 1
+			if quietPromotion && nextBoard.attacked(nextBoard.kings[nextBoard.sidetomove], board.sidetomove) {
+				searchDepth = 1 // A checking promotion needs all legal replies, including quiet evasions.
+			}
+			score = -alphabeta(&nextBoard, -beta, -alpha, searchDepth, true)
 		} else {
 			reduction := (depth + legals) / 16
 			reduction += -history[BOOL(board.squares[nextMove.end] == 0)][board.squares[nextMove.start]][nextMove.end] / 64 // default 64
