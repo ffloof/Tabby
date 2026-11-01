@@ -28,6 +28,7 @@ func BOOL(b bool) int { // golang for reasons unknown to me has no native way to
 
 var e_material = []int{0, 89, 378, 414, 662, 1340, 0}
 var e_tempo = 15
+var e_passerKing = 4
 var e_passerRank = []int{0, 3, 1, 17, 47, 132, 213, 0}
 var e_phalanx = []int{6, 13}
 
@@ -323,6 +324,7 @@ func (board *Board) generate(capturesOnly bool, moves []Move) ([]Move, int) {
 	for file := range 10 {
 		score += e_passerRank[whitepasser[file]] * BOOL(whitepasser[file] != 0)
 		score -= e_passerRank[blackpasser[file]] * BOOL(blackpasser[file] != 0)
+		score += board.passerKing(file, whitepasser[file], 1) - board.passerKing(file, blackpasser[file], 0)
 	}
 
 	final_score := score + (dynamic_score*max(0, dynamics_weight))/e_divider
@@ -333,6 +335,22 @@ func (board *Board) generate(capturesOnly bool, moves []Move) ([]Move, int) {
 		final_score = -final_score
 	}
 	return moves, final_score + e_tempo
+}
+
+func kingDistance(a, b int) int {
+	dx, dy := a%10-b%10, a/10-b/10
+	return max(dx, -dx, dy, -dy)
+}
+
+func (board *Board) passerKing(file, rank, side int) int {
+	if rank < 3 { // Only fourth-rank and more advanced passers; rank is zero-based.
+		return 0
+	}
+	square := (rank+2)*10 + file
+	if side == 1 {
+		square = (9-rank)*10 + file
+	}
+	return e_passerKing * (rank - 2) * (kingDistance(square, board.kings[1-side]) - kingDistance(square, board.kings[side]))
 }
 
 func (board *Board) attacked(start int, attacker int8) bool {
