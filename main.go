@@ -558,6 +558,8 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 	evals[board.ply] = staticEval
 
 	improving := board.ply > 1 && staticEval > evals[board.ply-2]
+	// Remove both tempo bonuses when comparing opposite-side evaluations.
+	opponentWorsening := board.ply > 0 && nullallowed && staticEval+evals[board.ply-1] > 2*e_tempo
 
 	if tt.key == hash {
 		staticEval = int(tt.score)
@@ -578,7 +580,7 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 
 	if depth > 0 && !pv && !board.inCheck {
 		// Reverse futility pruning RFP
-		if staticEval-((20*depth*depth)+50) > beta {
+		if staticEval-((20*depth*depth)+50-32*depth*BOOL(opponentWorsening)) > beta {
 			return staticEval
 		}
 
