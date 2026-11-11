@@ -561,9 +561,13 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 	// Remove both tempo bonuses when comparing opposite-side evaluations.
 	opponentWorsening := board.ply > 0 && nullallowed && staticEval+evals[board.ply-1] > 2*e_tempo
 
+	// Preserve fail-low moves: Simbelmyne PR217 (Sam Roelants, GPL-3.0).
+	var bestMove Move
 	if tt.key == hash {
 		staticEval = int(tt.score)
-	} else if depth > 3 {
+		bestMove = tt.move
+	}
+	if depth > 3 && (tt.key != hash || board.ply > 0 && bestMove.start == bestMove.end) {
 		depth--
 	}
 
@@ -612,7 +616,6 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 	quietsLeft := ((depth*depth - 2*depth + 4) >> BOOL(!improving)) + 1
 
 	legals := 0
-	var bestMove Move
 	var boundtype int8 = 1
 	var nextBoard Board
 
@@ -691,10 +694,10 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 
 		if score > bestScore {
 			bestScore = score
-			bestMove = nextMove
 		}
 
 		if score > alpha {
+			bestMove = nextMove
 			boundtype = 0
 			alpha = score
 		}
@@ -722,11 +725,8 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 
 	bestScore += BOOL(bestScore < -9000) // Mate distance/delay adjustment
 
-	if bestMove.start != bestMove.end { // Many nodes in Qsearch either have no captures, or (in check) no legal captures, not worth storing them in tt since they are cheap and plentiful
-		//r1b2r1k/pp1n1qp1/2p1p2p/P3B3/1P5Q/2PB4/5PPP/R3R1K1 w - - 0 22
-		if hash == tt.key || depth > int(tt.depth) || 3/float64(max(1, 1+2*int(tt.depth)-depth)) > rand.Float64() { // TODO: reduce
-			table[hash%hashsize] = entry{hash, bestMove, int16(bestScore), int8(depth), boundtype}
-		}
+	if hash == tt.key || depth > int(tt.depth) || 3/float64(max(1, 1+2*int(tt.depth)-depth)) > rand.Float64() { // TODO: reduce
+		table[hash%hashsize] = entry{hash, bestMove, int16(bestScore), int8(depth), boundtype}
 	}
 
 	return bestScore
