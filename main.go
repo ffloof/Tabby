@@ -362,7 +362,8 @@ func (board *Board) attacked(start int, attacker int8) bool {
 		for sq := start + dir; ; sq += dir {
 			piece := board.squares[sq]
 			if piece != 0 {
-				if (i < 4 && (piece == 10+attacker || piece == 8+attacker)) || (i >= 4 && (piece == 10+attacker || piece == 6+attacker)) {
+				adjacentKing := sq == start+dir && piece == 12+attacker
+				if adjacentKing || (i < 4 && (piece == 10+attacker || piece == 8+attacker)) || (i >= 4 && (piece == 10+attacker || piece == 6+attacker)) {
 					return true
 				}
 				break
@@ -370,10 +371,10 @@ func (board *Board) attacked(start int, attacker int8) bool {
 		}
 	}
 
-	for i, dir := range []int{N, S, E, W, N + W, N + E, S + E, S + W, N + N + W, N + N + E, S + S + W, S + S + E, E + E + N, E + E + S, W + W + N, W + W + S} {
+	for _, dir := range patterns[2] {
 		piece := board.squares[start+dir]
 
-		if (i >= 8 && (piece == 4+attacker)) || (i < 8 && (piece == 12+attacker)) {
+		if piece == 4+attacker {
 			return true
 		}
 	}
