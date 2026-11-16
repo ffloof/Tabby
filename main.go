@@ -176,6 +176,8 @@ func (board *Board) generate(capturesOnly bool, moves []Move) ([]Move, int) {
 	advance := ADVANCES[board.sidetomove]
 	dynamicMobility := 0
 	pawnIndexes := make([]int8, 0, 16)
+	var whiterear [10]int
+	blackrear := [10]int{7, 7, 7, 7, 7, 7, 7, 7, 7, 7}
 
 	for i := A8; i <= H1; i++ {
 		piece := board.squares[i]
@@ -187,6 +189,11 @@ func (board *Board) generate(capturesOnly bool, moves []Move) ([]Move, int) {
 
 		if piecetype == 1 {
 			pawnIndexes = append(pawnIndexes, int8(i))
+			if piece&1 == 1 {
+				whiterear[i%10] = max(whiterear[i%10], i/10-2)
+			} else {
+				blackrear[i%10] = min(blackrear[i%10], i/10-2)
+			}
 		}
 
 		if piece&1 != board.sidetomove {
@@ -264,21 +271,6 @@ func (board *Board) generate(capturesOnly bool, moves []Move) ([]Move, int) {
 		score += e_material[piecetype] * int((board.pieceCount[piecetype*2+1] - board.pieceCount[piecetype*2]))
 		dynamic_score += e_altmaterial[piecetype] * int((board.pieceCount[piecetype*2+1] - board.pieceCount[piecetype*2]))
 		dynamics_weight += phaseWeights[piecetype] * int((board.pieceCount[piecetype*2+1] + board.pieceCount[piecetype*2]))
-	}
-
-	whiterear := [10]int{0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
-	blackrear := [10]int{7, 7, 7, 7, 7, 7, 7, 7, 7, 7}
-
-	for _, sq := range pawnIndexes {
-		piece := board.squares[sq]
-		pawnfile := int(sq) % 10
-		pawnrank := (int(sq) / 10) - 2
-
-		if (piece & 1) == 1 {
-			whiterear[pawnfile] = max(whiterear[pawnfile], pawnrank)
-		} else {
-			blackrear[pawnfile] = min(blackrear[pawnfile], pawnrank)
-		}
 	}
 
 	score += e_egKingFile[board.kings[1]%10] + e_egKingRank[board.kings[1]/10-2]
