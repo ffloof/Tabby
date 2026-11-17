@@ -678,9 +678,7 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 			}
 		}
 
-		if score > bestScore {
-			bestScore = score
-		}
+		bestScore = max(bestScore, score)
 
 		if score > alpha {
 			bestMove = nextMove
