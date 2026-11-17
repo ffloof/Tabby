@@ -821,13 +821,9 @@ func main() {
 					timeAlloc, _ = strconv.Atoi(findAfter("movetime", args)[0])
 				}
 
-				if len(findAfter("wtime", args)) != 0 && uciBoard.sidetomove == 1 {
-					timeAlloc, _ = strconv.Atoi(findAfter("wtime", args)[0])
-					timeAlloc /= 30
-				}
-
-				if len(findAfter("btime", args)) != 0 && uciBoard.sidetomove == 0 {
-					timeAlloc, _ = strconv.Atoi(findAfter("btime", args)[0])
+				clockField := [2]string{"btime", "wtime"}[uciBoard.sidetomove]
+				if clock := findAfter(clockField, args); len(clock) != 0 {
+					timeAlloc, _ = strconv.Atoi(clock[0])
 					timeAlloc /= 30
 				}
 
