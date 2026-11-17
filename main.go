@@ -524,14 +524,9 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 	}
 
 	if !pv && tt.key == hash && (int(tt.depth) >= depth || 0 >= depth) {
-		if tt.bound == 1 && int(tt.score) <= alpha {
-			return int(tt.score)
-		}
-		if tt.bound == -1 && int(tt.score) >= beta {
-			return int(tt.score)
-		}
-		if tt.bound == 0 {
-			return int(tt.score)
+		score := int(tt.score)
+		if tt.bound == 0 || tt.bound == 1 && score <= alpha || tt.bound == -1 && score >= beta {
+			return score
 		}
 	}
 
