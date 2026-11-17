@@ -89,10 +89,8 @@ type Move struct {
 }
 
 func (move Move) stringify(board *Board) string {
-	if board != nil {
-		if (board.squares[move.start]/2) == 1 && (move.end < A8+S || move.end > H1+N) {
-			return string(FILE[move.start%10]) + string(RANK[move.start/10]) + string(FILE[move.end%10]) + string(RANK[move.end/10]) + "q"
-		}
+	if board != nil && (board.squares[move.start]/2) == 1 && (move.end < A8+S || move.end > H1+N) {
+		return string(FILE[move.start%10]) + string(RANK[move.start/10]) + string(FILE[move.end%10]) + string(RANK[move.end/10]) + "q"
 	}
 	return string(FILE[move.start%10]) + string(RANK[move.start/10]) + string(FILE[move.end%10]) + string(RANK[move.end/10])
 }
