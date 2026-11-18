@@ -617,10 +617,9 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 		priorities[i], priorities[besti] = priorities[besti], priorities[i]
 		moves[i], moves[besti] = moves[besti], moves[i]
 
-		if depth <= 0 && !pv && !board.inCheck && !quietPromotion { // Delta pruning
-			if staticEval+e_material[board.squares[nextMove.end]/2]+25 < alpha {
-				break
-			}
+		if depth <= 0 && !pv && !board.inCheck && !quietPromotion &&
+			staticEval+e_material[board.squares[nextMove.end]/2]+25 < alpha { // Delta pruning
+			break
 		}
 
 		if !pv && !board.inCheck && board.squares[nextMove.end] == 0 && legals != 0 && !quietPromotion {
