@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"math/rand"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -513,12 +514,8 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 	hash := board.Hash()
 	tt := &table[hash%hashsize]
 
-	if board.ply != 0 && depth > 0 {
-		for _, rep := range repetition {
-			if rep == hash {
-				return 0
-			}
-		}
+	if board.ply != 0 && depth > 0 && slices.Contains(repetition, hash) {
+		return 0
 	}
 
 	if !pv && tt.key == hash && (int(tt.depth) >= depth || 0 >= depth) {
