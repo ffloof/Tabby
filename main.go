@@ -313,8 +313,7 @@ func (board *Board) generate(capturesOnly bool, moves []Move) ([]Move, int) {
 
 	// Passer evaluation
 	for file := range 10 {
-		score += e_passerRank[whitepasser[file]] * BOOL(whitepasser[file] != 0)
-		score -= e_passerRank[blackpasser[file]] * BOOL(blackpasser[file] != 0)
+		score += e_passerRank[whitepasser[file]] - e_passerRank[blackpasser[file]]
 		score += board.passerKing(file, whitepasser[file], 1) - board.passerKing(file, blackpasser[file], 0)
 	}
 
