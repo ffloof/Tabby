@@ -427,19 +427,17 @@ func (board *Board) play(move Move, copyBoard *Board) bool {
 			copyBoard.kings[copyBoard.sidetomove] = int(move.end)
 
 			// Castle -> move rook, do some validation
-			if move.end-move.start == W+W {
-				if copyBoard.attacked(int(move.start)+W, 1-copyBoard.sidetomove) {
+			if distance := int(move.end - move.start); distance == -2 || distance == 2 {
+				transit := int(move.start) + distance/2
+				if copyBoard.attacked(transit, 1-copyBoard.sidetomove) {
 					return false
 				}
-				copyBoard.Edit(int(move.end)+W+W, 0)
-				copyBoard.Edit(int(move.end)+E, 8+copyBoard.sidetomove)
-			}
-			if move.end-move.start == E+E {
-				if copyBoard.attacked(int(move.start)+E, 1-copyBoard.sidetomove) {
-					return false
+				corner := int(move.end) + E
+				if distance < 0 {
+					corner = int(move.end) + W + W
 				}
-				copyBoard.Edit(int(move.end)+E, 0)
-				copyBoard.Edit(int(move.end)+W, 8+copyBoard.sidetomove)
+				copyBoard.Edit(corner, 0)
+				copyBoard.Edit(transit, 8+copyBoard.sidetomove)
 			}
 
 			// Invalidate castling
