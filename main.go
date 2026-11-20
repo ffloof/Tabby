@@ -69,6 +69,7 @@ var nodes int = 0
 
 const MAX_HISTORY = 256
 
+var residual [2][16384]int16
 var evals [256]int
 
 type Board struct {
@@ -77,6 +78,7 @@ type Board struct {
 	kings        [2]int
 	enpassant    int
 	zobrist      uint64
+	recent       [2]Move
 	mobilities   [2]int
 	castleRights [2][2]bool
 	sidetomove   int8
@@ -396,6 +398,7 @@ func (board *Board) Apply(move Move) *Board {
 
 func (board *Board) play(move Move, copyBoard *Board) bool {
 	*copyBoard = *board
+	copyBoard.recent = [2]Move{move, board.recent[0]}
 
 	newEP := 0
 
@@ -535,6 +538,9 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 
 	var moveBuffer [256]Move
 	moves, staticEval := board.generate(depth <= 0, moveBuffer[:0])
+	rawEval := staticEval
+	cell := &residual[board.sidetomove][(uint64(board.recent[0].start)*127+uint64(board.recent[0].end))%16384]
+	staticEval += int(*cell) / 32
 	evals[board.ply] = staticEval
 
 	improving := board.ply > 1 && staticEval > evals[board.ply-2]
@@ -700,6 +706,10 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 		return 0
 	}
 
+	if depth > 0 && !board.inCheck && bestScore > -8000 && bestScore < 8000 && (bestMove == (Move{}) || board.squares[bestMove.end] == 0) && (boundtype == 0 || boundtype == 1 && bestScore < rawEval || boundtype == -1 && bestScore > rawEval) {
+		target := max(-3072, min(3072, (bestScore-rawEval)*32))
+		*cell += int16((target - int(*cell)) * min(depth, 12) / 64)
+	}
 	bestScore += BOOL(bestScore < -9000) // Mate distance/delay adjustment
 
 	if hash == tt.key || depth > int(tt.depth) || 3/float64(max(1, 1+2*int(tt.depth)-depth)) > rand.Float64() { // TODO: reduce
@@ -781,6 +791,7 @@ func main() {
 				fmt.Println("readyok")
 			case "ucinewgame":
 				history = [2][14][128]int{}
+				clear(residual[:])
 			case "print":
 				uciBoard.print()
 				uciBoard.sidetomove = 1 - uciBoard.sidetomove
