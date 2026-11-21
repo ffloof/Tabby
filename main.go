@@ -539,7 +539,7 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 	var moveBuffer [256]Move
 	moves, staticEval := board.generate(depth <= 0, moveBuffer[:0])
 	rawEval := staticEval
-	cell := &residual[board.sidetomove][(uint64(board.recent[0].start)*127+uint64(board.recent[0].end))%16384]
+	cell := &residual[board.sidetomove][(uint64(board.recent[0].start)*127+uint64(board.recent[0].end)+uint64(board.recent[1].end)*31)%16384]
 	staticEval += int(*cell) / 32
 	evals[board.ply] = staticEval
 
