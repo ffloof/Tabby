@@ -536,6 +536,10 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 		}
 	}
 
+	if depth == 0 && board.ply < 24 && board.attacked(board.kings[board.sidetomove], 1-board.sidetomove) {
+		depth = 1
+		nullallowed = false
+	}
 	var moveBuffer [256]Move
 	moves, staticEval := board.generate(depth <= 0, moveBuffer[:0])
 	rawEval := staticEval
@@ -564,7 +568,7 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 		if bestScore >= beta {
 			return bestScore
 		}
-	} else if board.inCheck {
+	} else if board.inCheck && nullallowed {
 		depth++
 	}
 
