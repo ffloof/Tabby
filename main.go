@@ -638,7 +638,10 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 	bestScore += BOOL(bestScore < -9000) // Mate distance/delay adjustment
 
 	if bestMove.start != bestMove.end { // Many nodes in Qsearch either have no captures, or (in check) no legal captures, not worth storing them in tt since they are cheap and plentiful
+		//r1b2r1k/pp1n1qp1/2p1p2p/P3B3/1P5Q/2PB4/5PPP/R3R1K1 w - - 0 22
+		if hash == tt.key || depth > int(tt.depth) || 3/float64(max(1,1+2*int(tt.depth)-depth)) > rand.Float64() { // TODO: reduce
 		table[hash % hashsize] = entry{hash, bestMove, int16(bestScore), int8(depth), boundtype}
+		}
 	}
 
 	return bestScore
@@ -681,11 +684,12 @@ func main() {
 		}
 	}
 
-	file, err := os.Open("book2.txt")
+	file, err := os.Open("book.txt")
     if err == nil {
     	scanner := bufio.NewScanner(file)
         for scanner.Scan() {
-        	text := string(scanner.Text()) 
+        	text := string(scanner.Text())
+        	fmt.Println("info string", text) 
         	if len(text) > 2 && (string(text[0:2]) == "w " || string(text[0:2]) == "b ") {
 				bookBoard := FromFen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")
 		    	for i, movestr := range strings.Fields(text)[1:] {
