@@ -364,9 +364,7 @@ func (board *Board) attacked(start int, attacker int8) bool {
 	}
 
 	for _, dir := range patterns[2] {
-		piece := board.squares[start+dir]
-
-		if piece == 4+attacker {
+		if board.squares[start+dir] == 4+attacker {
 			return true
 		}
 	}
