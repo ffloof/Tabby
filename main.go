@@ -373,11 +373,7 @@ func (board *Board) attacked(start int, attacker int8) bool {
 func (board *Board) pawnRecaptures(target int8) bool {
 	for _, offset := range []int{W, E} {
 		from := int(target) - ADVANCES[board.sidetomove] + offset
-		if board.squares[from] != 2+board.sidetomove {
-			continue
-		}
-		var reply Board
-		if board.play(Move{int8(from), target}, &reply) {
+		if board.squares[from] == 2+board.sidetomove && board.Apply(Move{int8(from), target}) != nil {
 			return true
 		}
 	}
