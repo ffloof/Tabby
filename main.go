@@ -146,8 +146,7 @@ func FromFen(fen string) Board {
 
 func (board *Board) Edit(index int, newpiece int8) {
 	oldpiece := board.squares[index]
-	board.zobrist ^= Zobrist[oldpiece][index]
-	board.zobrist ^= Zobrist[newpiece][index]
+	board.zobrist ^= Zobrist[oldpiece][index] ^ Zobrist[newpiece][index]
 	board.pieceCount[oldpiece] -= 1
 	board.pieceCount[newpiece] += 1
 	board.squares[index] = newpiece
