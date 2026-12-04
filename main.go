@@ -443,8 +443,7 @@ func (board *Board) play(move Move, copyBoard *Board) bool {
 			}
 
 			// Invalidate castling
-			copyBoard.castleRights[copyBoard.sidetomove][0] = false
-			copyBoard.castleRights[copyBoard.sidetomove][1] = false
+			copyBoard.castleRights[copyBoard.sidetomove] = [2]bool{}
 		}
 
 		copyBoard.castleRights[0][0] = copyBoard.castleRights[0][0] && !(move.end == A8 || move.start == A8)
