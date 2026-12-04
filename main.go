@@ -219,9 +219,7 @@ func (board *Board) generate(capturesOnly bool, moves []Move) ([]Move, int) {
 			}
 		} else {
 			ray := (piecetype / 3) == 1
-			pattern := patterns[piecetype]
-
-			for _, dir := range pattern {
+			for _, dir := range patterns[piecetype] {
 				for end := i + dir; ; end += dir {
 					victim := board.squares[end]
 
