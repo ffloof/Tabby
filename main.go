@@ -677,7 +677,7 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 		if score >= beta {
 			boundtype = -1
 
-			bonus := depth * depth
+			bonus := min(depth*depth, MAX_HISTORY)
 			hh := &history[BOOL(board.squares[nextMove.end] == 0)][board.squares[nextMove.start]][nextMove.end]
 			*hh += bonus - ((bonus * (*hh)) / MAX_HISTORY)
 
