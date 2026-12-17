@@ -823,7 +823,8 @@ func main() {
 
 				streak := 0.0
 				for depth := 1; depth <= 100; depth++ {
-					fmt.Println("info score cp", alphabeta(&uciBoard, -10000, 10000, depth, true), "depth", depth, "time", time.Now().UnixMilli()-start, "nodes", nodes, "pv", printpv(depth))
+					score := alphabeta(&uciBoard, -10000, 10000, depth, true)
+					fmt.Println("info score cp", score, "depth", depth, "time", time.Now().UnixMilli()-start, "nodes", nodes, "pv", printpv(depth))
 
 					streak *= 0.666
 					if chosenMove.start != table[uciBoard.Hash()%hashsize].move.start || chosenMove.end != table[uciBoard.Hash()%hashsize].move.end {
@@ -831,7 +832,7 @@ func main() {
 					}
 					chosenMove = table[uciBoard.Hash()%hashsize].move
 
-					if time.Now().UnixMilli()-start > int64(float64(timeAlloc)*(1+streak)) {
+					if score > 9000 || time.Now().UnixMilli()-start > int64(float64(timeAlloc)*(1+streak)) {
 						break
 					}
 				}
