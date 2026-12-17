@@ -422,10 +422,8 @@ func (board *Board) play(move Move, copyBoard *Board) bool {
 				if copyBoard.attacked(transit, 1-copyBoard.sidetomove) {
 					return false
 				}
-				corner := int(move.end) + E
-				if distance < 0 {
-					corner = int(move.end) + W + W
-				}
+				rookOffset := [2]int{2 * W, E}[BOOL(distance > 0)]
+				corner := int(move.end) + rookOffset
 				copyBoard.Edit(corner, 0)
 				copyBoard.Edit(transit, 8+copyBoard.sidetomove)
 			}
