@@ -335,10 +335,8 @@ func (board *Board) passerKing(file, rank, side int) int {
 	if rank < 3 { // Only fourth-rank and more advanced passers; rank is zero-based.
 		return 0
 	}
-	square := (rank+2)*10 + file
-	if side == 1 {
-		square = (9-rank)*10 + file
-	}
+	rankFromTop := [2]int{rank, 7 - rank}[side]
+	square := (rankFromTop+2)*10 + file
 	return e_passerKing * (rank - 2) * (kingDistance(square, board.kings[1-side]) - kingDistance(square, board.kings[side]))
 }
 
