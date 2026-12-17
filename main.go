@@ -718,12 +718,11 @@ var openingBook = map[uint64][]string{}
 func printpv(maxdepth int) string {
 	pvstr := ""
 	board := &uciBoard
-	for range maxdepth + 4 {
-		if board == nil {
-			break
-		}
-		m := table[board.Hash()%hashsize].move
-		if board.Hash() != table[board.Hash()%hashsize].key || m.end == m.start {
+	for i := 0; i < maxdepth+4 && board != nil; i++ {
+		key := board.Hash()
+		hint := table[key%hashsize]
+		m := hint.move
+		if hint.key != key || m.end == m.start {
 			break
 		}
 
