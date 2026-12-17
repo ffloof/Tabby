@@ -1,4 +1,14 @@
 import sys
+if sys.argv[1:2] == ["sprt"]:
+    from pathlib import Path
+    import runpy
+
+    directory = Path(__file__).resolve().parent / "eval-tuning"
+    sys.path.insert(0, str(directory))
+    del sys.argv[1]
+    runpy.run_path(str(directory / "fit.py"), run_name="__main__")
+    raise SystemExit
+
 import chess
 import numpy as np
 import random
@@ -140,6 +150,7 @@ for line in tqdm(lines):
     othertable = np.zeros((2,1,64), dtype=np.int8)
 
     kings = [-1, -1]
+    pawnlr = [0,0]
     rearpawns = [
         [11,11,11,11,11,11,11,11,11,11],
         [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -162,8 +173,10 @@ for line in tqdm(lines):
             mobtable[piece&1][piecetype-1][i] += 1
 
         if piecetype == 1:
+
             pfile = mailbox[i] % 10
             prank = mailbox[i] // 10
+            pawnlr[piececolor] += (i % 8)
 
             if piececolor == 0:
                 rearpawns[piececolor][pfile] = min(rearpawns[piececolor][pfile], prank)
@@ -345,8 +358,11 @@ for line in tqdm(lines):
     othertable = othertable.reshape(2,othertable.shape[1],8,8)
     othertable[0] = np.flip(othertable[0],1)
 
-    interpw = (wkingfile - 1) // 2
-    interpb = (bkingfile - 1) // 2
+    interpw = ((16 * int(wkingfile - 1) + int(pawnlr[0])) // int(16+material[0][1])) // 2
+    interpb = ((16 * int(bkingfile - 1) + int(pawnlr[1])) // int(16+material[1][1])) // 2
+
+    #interpw = (wkingfile - 1) // 2
+    #interpb = (bkingfile - 1) // 2
 
     mobtable[0] = interpw * mobtable[0] + (3-interpw) * np.flip(mobtable[0],2)
     mobtable[1] = interpb * mobtable[1] + (3-interpb) * np.flip(mobtable[1],2)
@@ -407,11 +423,11 @@ for line in tqdm(lines):
         # Weighting
         [material[1] + material[0],],
         # Statics
-        [material[1] - material[0], pushers, phalanx, sidetomove, kingFile, kingRank ],#bishoppair,
+        [material[1] - material[0], pushers, phalanx, sidetomove, kingFile, kingRank ],#bishoppair, baseMob
         # Dynamics
 	    [mobtable[1].flatten()-mobtable[0].flatten(), ],
         [othertable[1].flatten()-othertable[0].flatten(), ],
-        [altmaterial, tempoCaptures, kingFile, kingRank, shieldbase[1]-shieldbase[0], shield[1]-shield[0]],
+        [altmaterial, kingFile, kingRank, shieldbase[1]-shieldbase[0], shield[1]-shield[0]],#tempoCaptures
         # Drawishness heuristic
         [npawns[0]],
         [npawns[1]],
@@ -618,3 +634,7 @@ for epoch in range(epochs):  # Adjust the number of epochs
 # .2273 re-add base mobility
 # mg only basemob: .2275 eg only basemob: .2277
 # undo basemob candidate file vs candidate rank
+
+# .3093 0+8 setup
+# .3096 8+8 setup
+#       8+16 setup

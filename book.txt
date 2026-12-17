@@ -1,65 +1,296 @@
-Gambit Book
+Generally my goal with this repertoire is 3 fold
+A. From an early point in the game there should be danger for the other side, chess is a draw we may need to take some risks and apply pressure to get a win (fighting chess)
+B. It should not be possible to avoid complicated fighting positions, no early endgames or forced drawish lines (complex imbalances)
+C. The position should offer clear plans for progress (clarity)
 
-Danish gambit
-w e2e4 e7e5 d2d4 e5d4 c2c3 d4c3 f1c4
+IMO there are really only three ways to win a position/put pressure reliably:
+  Attack on weak pawns
+  Attack on the king
+  Favorable endgame reduction (this one usually doesn't exist)
+We should examine every opening under the lens of which of these plans it enables since these generally these give something concrete to do since the targets are relatively immobile often pawns/kings and will remain in the position.
 
-Kings gambit
+The main question in my mind is what preconditions need to exist for each
+Weak pawns = extended pawns/pawn structure defects/undefended or soft pawns e.g. f2/c2/f7/c7
+King attack = open lines/diagonals/attacking pieces on those lines/diagonals aimed at king/different castling positions to open lines without jeopardy/lack of pawn shield/weak squares near king/lead in development/king stuck in center/no safe home
+Favorable endgame = lead in material/strong passed pawn/queen side majority?/active king
+
+
+
+
+
+As White:
+  White has a lot of viable options since the first move gives you a lot of flexibility (if you really wanted to you could find some waiting move and just play as black at worst)
+  
+  c4/Nf3 Black can always achieve a QGD or slav like structure which I find offers few chances for both sides early on to make the game very interesting
+  d4 lacks aggressive options, the queens gambit has the aformentioned QGD/slav problem, similarly the blackmardiemer gambit has a similar carokann/french problem, the london/collezuckertort largely doesn't pose any major threats to black early even if it can shift into gear later, only viable lines I see are the jobava/stonewall which I show seperately.
+  b3 Struggles to pose black any major problems aside from maybe one tricky line and largely becomes a QID.
+  g3 Lot of symmetrical setups that can equalize easily when white does not claim the center, better option than b3 though
+
+  Viable ->
+  f4 The classical bird is actually really fun for whatever reason, it is a bit questionable to give away the first move advantage on such a dubious opening though I am a fan, if you can get your setup black struggles to find counterplay in such a closed position. 
+  stonewall Very interesting leads to closed structures though black can definetly sap a lot of the fun out in certain variations where the LSBs get traded, or black takes over the key LSB diagonal or the pin becomes a problem for the d4 pawn. Still seriously worth exploring IMO. Another strong variation against it is a KID like structures that get the center exploded quickly
+  jobava An improved version of the london that doesn't need to worry about KID setups, and has more aggressive options with kingside pawns. Lots of variations equalize against it but usually in slightly sharper ways.
+  e4 Best by test; however it has a lot of early variations to learn which can make a repertoire difficult. Still easily the most fun start that has objective merit
+  e4 vs e5 ...
+    ruy lopez, italian(evans gambit/fried liver only), vienna, scotch, scotch gambit, kings gambit all have merit
+    not sure how I want to deal with the petrov, really main choices are four knights and d4 variant
+  e4 vs sicilian ...
+    The sicilian is tough and we should experiment with the various options:
+      open sicilian
+      closed sicilians/rossolimo/grand prix
+      c3 alapin sicilians
+      ~~smith morra~~ - I think the nf6 lines are just much easier to play for black, besides if you're just gonna have to learn alapin theory you might as well just play the alapin straight up and reduce the amount of options for your opponent/burden for you
+    Objectively the main argument white has against the sicilian is that e4 is much more condusive to quick development than c5 but blacks center pawns make it hard to mount any early attacks. Its more a question of which variant gives white the best chances to use his lead. Most likely open. What I would say is that the opposite side castling positions are the clearest to play from a plan standpoint so I would bias towards those if possible which again is usually the open sicilian.
+    Generally I don't like playing either side of the accelerated dragon/maroczy bind its a position with no clear weaknesses to attack other than a bind, and alternatives are just playing right into the point of the accelerated. This is why I choose the rossolimo against Nc6 since I think it is a fairly concrete approach no need to complicate our life.
+    Against the taimanov I really like Ndb5 approaches, the kan is an issue though maybe I should play it
+    Against anything d6 we should try to approach it with a O-O-O setup though some of the variations of the najdorf with early a6b5 will be pretty scary. Generally lean towards developing the dsb first to allow long castles. Keres, Richter Rauser all the good stuff.
+    The alapin is an interesting case you either play an iqp position or a very alekhines defence like position. Interesting stuff.
+    
+    
+  e4 vs french ...
+    I think the Nc3 approach is by far the strongest the question is how to get interesting positions against the rubenstein variations that the computer hates but seem to be solid if passive. If thats not possible we can also just default to the advanced and not permit black a choice in the matter.
+  e4 vs carokann ...
+    honestly lot of options i like the fantasy and panov they lead to sharper positions
+  e4 vs scandi ...
+    I have always struggled against the Q variations with white who is again better but black maintains a solid if passive position in most lines I would like to go after black more but I don't know if its feasible/how.
+  e4 vs modern/pirc ...
+    lol lmao even
+  e4 vs alekhines ...
+    fischer variation or early Bc4 variations ala agadmator sac attack
+
+    
+    
+
+As Black:
+1. e4 ...
+  CaroKann has boring exchange variation and a lot of passive variations when dxe4 where black doesn't pose any early threats.
+  French ends up in a boring exchange variation a lot, higher levels are interesting with the closed structures.
+  Scandinavian underrated esp the Qd6 and modern IMO always imbalances the game a bit, booked opponents will get a large advantage though and it doesnt pose that many threats to white.
+  Modern/Pirc setups are largely inferior to the Sicilian dragon setups, its like playing the KID but never getting to attack on the kingside because they are fucking you in the ass there already, its basically a cuck setup. You just enjoy watching white have fun.
+  
+  Viable ->
+  Alekhines is very fun IMO it leads to more fun variations of french/scandi when they try to avoid it, and when they go into it it is always a sharp imbalanced position. There are some lines like the one fischer played that give a stable advantage and some early sacs that need theory to refute ala agadmator video but black has very good chances overall, and has the highest winrate in amateur databases as a result. 
+  
+  e5 The mobility provided by this means theres interesting variations very romantic <3
+  It doesn't come up a lot but the four knights is one of the most boring chess openings ever and theres not much that can be done to avoid it. It guarantees an easy boring game for white. Its not like you can avoid it since white has such a lead in development and the position is fairly open. Leads to a lot of symmetrical structure where white has the fun options not black.
+  
+  c5 Kind of the goat of imbalance objectively but I never was too fond of it black has a fairly passive setup early on but it does have some teeth. Really the key choice happens early to develop the knight to f6, e5 must be controlled either by a knight on c6 or by a pawn on d6. 
+  I havent decided on a variation but I am somewhat impartial to the dragon and e5 sicilians which are the most straightforward. 
+  While it is largely overshaddowed by its d6 cousin the najdorf, I am a dragon fan the main try against the dragon is opposite side castling yugoslav attack which leads to a sharp game, deviating just gives black an easy game.
+  In regards to the e5 sicilians I have not studied them too much other than the obvious feature of the prominent hole, they generally arise from 2. Nc6 which means the rossolimo is also there to contend with. However it is one of the rare sicilians where black gets significant initiatives early on. 
+    Something I have noticed with the e5 Sicilians is that white has the annoying Nf5 which leads to a position with a possible queen exchange and good drawing chances.
+    
+  
+1. d4 ...
+  Defences to 1. d4 generally breakdown into whether you want to play d5 or a hypermodern/indian setup
+  One of the biggest problems with dealing with it is white wants to turtle into equality with a d4 e3 Nf3 Bd3 setup theres not much you can do to make the game interesting immediately.
+  I personally hate slav/qgd structures they are very slow and do not offer any big changes for white to go wrong early IMO in most lines.
+  The QGA on the other hand I really like, very sharp and fighting the problem is playing d5 makes it harder to attack the plague of london openings, including d5 makes it harder to play Qb6 early attacks and leads to a lot of slav/qgd colors reversed down a tempo positions, + other minor things d4d5 is a much easier path to equality than to a win. As a quick tangent generally it seems like players who play d5 also play d4, while players who favor Nf6 play e4.
+  I also do not like the KID white can go for an early draw with the queen exchange and even ignoring that, gets too much play with early g4 or h4 lines and fianchetto variation, and black never really gets an attack. Samisch and other variations still require lots of theory to properly combat. White just has an easier time in these structures IMO
+  QID can kick rocks same problem as QGD where I feel like its hard for white to go wrong against it.
+  Dutch oh I forgot about that one, its like if you wanted to play the KID but guarantee you will get attacked and be misserable, so many early variations that just murder it, the classical esp with 1e6 move order is nice but then you have to deal with the french exchange
+  Bozo indian really just has no clear plan/targets, white just holds a comfortable space advantage
+  
+  These I think are viable+fun areas:
+  Nimzo/Benoni/Grunfeld
+  
+  Broadly I like to play either the nimzo or if Nf3 is played the benoni
+  Also we can also add the blumenfeld gambit as a novelty
+
+1. c4 ...
+  There are a few decent options but I think its hard to beat the reversed sicilian for potency, nimzo lite setups are not bad either
+
+1. Nf3 ...
+  Usually we are looking to play some sort of setup with Nf6 c5, it is hard to make anything interesting happen against such a non commital move
+
+
+
+
+# Moves with white
+Bird opening
+w f2f4 d7d5 g1f3 c7c5 e2e3 g8f6 b2b3 
+w f2f4 c7c5 g1f3 d7d5 e2e3
+
+  Froms gambit
+w f2f4 e7e5 f4e5
+w f2f4 e7e5 e2e4
+
+Stonewall
+Still not sure which move order I want to play they all seem about equal will just leave the easiest to force the engine into
+w d2d4 d7d5 f2f4
+w d2d4 g8f6 f2f4
+
+Jobava London
+w d2d4 g8f6 b1c3 d7d5 c1f4
+w d2d4 d7d5 b1c3 g8f6 c1f4
+
+e4
+  Ruy Lopez
+w e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4
+
+  Vienna
+w e2e4 e7e5 b1c3 b8c6 f1c4 f8c5 d1g4
+w e2e4 e7e5 b1c3 b8c6 f1c4 g8f6 d2d3 f8b4 a2a3 b4c3 b2c3 d7d5 e4d5 f6d5
+w e2e4 e7e5 b1c3 b8c6 f1c4 g8f6 d2d3 c6a5
+
+  Fried liver
+w e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 c6a5 c4b5 c7c6 d5c6 b7c6 b5d3
+
+  Evans gambit
+w e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 b2b4 c5b4 c2c3
+
+Scotch
+... Nf6
+Do not allow this to transition into a boring endgame w e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 b1c3 f8b4 d4c6 b7c6 f1d3 d7d5 c1d2 e8g8 e1g1 b4c3 d2c3 d5e4
+White mostly runs out of steam for the kingside attack open file will lead to exchanges w e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 b1c3 f8b4 d4c6 b7c6 f1d3 d7d5 e4d5 c6d5 e1g1 e8g8
+Transposes to above w e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 d4c6 b7c6 b1c3 f8b4 f1d3
+Possible continuation but some consider it dry, I think it is still fairly imbalanced but objectively no advantage but at least white on paper has some tricks/targets with c4
+w e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 d4c6 b7c6 f1d3 d7d5 e4d5 c6d5 e1g1 f8e7
+
+
+Kasparov prefered
+w e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 d4c6 b7c6 e4e5 d8e7 d1e2 f6d5 c2c4
+Alternatively a new modern theoretical development is h4 creating a bind where black cannot easily fianchetto the dsb 
+w e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 d4c6 b7c6 e4e5 d8e7 d1e2 f6d5 h2h4
+
+... Bc5
+Nb3 approach very simple keeps pieces on board gets back a tempo usually can achieve long castles
+
+w e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 f8c5 d4b3 c5e7 b1c3 g8f6 c1f4 e7b4 d1d3 e8g8 f2f3 d7d5 e1c1
+Be3 approach reaches a middle game where white has a bit more central control but no natural targets black is very solid w e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 f8c5 c1e3 d8f6 c2c3
+Nxc6 approach allows black to reach an endgame, where white is a bit more comfortable in the resulting structure but nothing major  w e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 f8c5 d4c6 d8f6 d1f3 f6f3 g2f3 b7c6
+
+
+... Qf6 Leela really hates this one curiously stockfish is more tolerant
+The queen does end up being somewhat misplaced here and white has an easier time achieving queenside castling and keeping active play
+w e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 d8f6 d4f3 f8c5 b1c3 g8e7 c1g5 f6g6 f1d3 c6e5 d1d2 e5d3 d2d3 f7f6 c3b5 c5b6 g5e3 b6a5 e3d2 a5b6 e1c1 a7a6
+
+  Scotch gambit
+The reason the scotch gambit IMO is so good in comparison to alternatives like the goring gambit with c3 is that in many cases white can ungambit themselves when the opponent plays solid/passive thus just retaining a simple lead/initiative, and in more testing combative lines can lean into the gambit side
+w e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f1c4 f8b4 c2c3 d4c3 e1g1
+w e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f1c4 f8b4 c2c3 d4c3 b2c3 b4a5
+
+w e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f1c4 f8c5 c2c3
+w e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f1c4 f8c5 f3g5
+
+w e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f1c4 g8f6 e4e5
+
+Looks tactical at a glance but actually just a very drawish symmetrical position no targets game fizzles out w e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f1c4 g8f6 e1g1 f6e4 f1e1 d7d5 c4d5 d8d5 b1c3 d5d7 c3e4 f8e7 c1g5 e8g8 g5e7 d7e7 f3d4 c6d4 d1d4
+Another forced endgame that I would say is equal black has bishop pair but some isolated pawns equal imo w e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f1c4 g8f6 e1g1 f6e4 f1e1 d7d5 c4d5 d8d5 b1c3 d5d7 e1e4 f8e7 f3d4 f7f5 e4f4 e8g8 d4c6 d7d1 c3d1 b7c6
+w e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f1c4 g8f6 e1g1 f6e4 f1e1 d7d5 c4d5 d8d5 b1c3 d5d7 e1e4 f8e7 c3b5
+
+  Kings gambit
 w e2e4 e7e5 f2f4 e5f4 g1f3
 w e2e4 e7e5 f2f4 e5f4 f1c4
 
-Scotch gambit
-w e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f1c4
+  Sicilian
+  Open
+w e2e4 c7c5 g1f3 b8c6 f1b5
+w e2e4 c7c5 g1f3 e7e6 d2d4 c5d4 f3d4
+w e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4
 
-Smith Morra
-w e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 b8c6 g1f3 d7d6 f1c4 e7e6 e1g1 a7a6 d1e2
-w e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 g7g6 g1f3 f8g7 f1c4
-w e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 e7e6 g1f3 a7a6 f1c4 d7d6 e1g1
-w e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 b8c6 g1f3 e7e6 f1c4 a7a6 e1g1 b7b5 c4b3
-w e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 e7e6 g1f3 b8c6 f1c4 a7a6 e1g1 b7b5 c4b3 c8b7 a2a4
-w e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 g8f6 g1f3 d7d6 f1c4 e7e6 e1g1 f8e7
-w e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 b8c6 g1f3 e7e6 f1c4 d7d6 d1b3 a7a6 c3b5
-w e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 b8c6 g1f3 d7d6 f1c4 e7e6 e1g1 g8f6 c3d5
-w e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 b8c6 g1f3 e7e6 f1c4 d7d6 e1g1 g8f6 d1e2 f8e7 c3d5 e6d5 e4d5
-w e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 b8c6 g1f3 e7e6 f1c4 a7a6 e1g1 b7b5 c3d5 e6d5 e4d5 b5c4
-w e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 b8c6 g1f3 d7d6 f1c4 e7e6 d1b3 a7a6 c3d5
-w e2e4 c7c5 d2d4 c5d4 c2c3 d4c3 b1c3 g8f6 f1c4 d7d6 g1f3 e7e6 c3d5
+  Alapin
+w e2e4 c7c5 c2c3
+
+  Caro Kann
+w e2e4 c7c6 d2d4 d7d5 e4e5
+w e2e4 c7c6 d2d4 d7d5 f2f3
+w e2e4 c7c6 d2d4 d7d5 e4d5 c6d5 c2c4
+
+  French
+w e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 e4e5 f6d7 f2f4
+w e2e4 e7e6 d2d4 d7d5 b1c3 f8b4 e4e5 c7c5 a2a3 b4c3 b2c3
+w e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 c1g5
+
+  Alekhines
+w e2e4 g8f6 e4e5 f6d5 c2c4 d5b6 d2d4 d7d6
+w e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 g1f3
+
+  Scandi
+w e2e4 d7d5 e4d5 d8d5 b1c3 d5a5
+w e2e4 d7d5 e4d5 d8d5 b1c3 d5d6
+w e2e4 d7d5 e4d5 d8d5 b1c3 d5d8
+w e2e4 d7d5 e4d5 g8f6
+
+# Moves with black
+Alekhines defence
+b e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 g1f3
+b e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 c2c4 d5b6
+b e2e4 g8f6 e4e5 f6d5 c2c4 d5b6 d2d4 d7d6 f2f4 d6e5 f4e5 b8c6 g1f3 c8g4
+b e2e4 g8f6 e4e5 f6d5 c2c4 d5b6 d2d4 d7d6 f2f4 d6e5 f4e5 b8c6 c1e3 c8f5
+b e2e4 g8f6 b1c3 d7d5 e4d5 f6d5 c3d5 d8d5
+b e2e4 g8f6 b1c3 d7d5 e4e5 d5d4 e5f6 d4c3
+b e2e4 g8f6 b1c3 d7d5 e4e5 f6d7 d2d4 c7c5 c3d5 c5d4 d1d4 d7b6
+b e2e4 g8f6 b1c3 d7d5 e4e5 f6d7 d2d4 c7c5 g1f3 e7e6
+b e2e4 g8f6 b1c3 d7d5 e4e5 f6d7 d2d4 c7c5 g1f3 c5d4
+b e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 c2c4 d5b6 e5d6 c7d6
+b e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 c2c4 d5b6 e5d6 e7d6
+b e2e4 g8f6 d2d3 d7d5 e4e5 f6d7 d3d4 c7c5
+b e2e4 g8f6 e4e5 f6d5 c2c4 d5b6 c4c5 b6d5 f1c4 e7e6 d2d4 d7d6
+b e2e4 g8f6 e4e5 f6d5 d2d4 d7d6 e5d6 e7d6 c2c4 d5b6
+b e2e4 g8f6 e4e5 f6d5 f1c4 d5b6 c4b3 c7c5
+
+Sicilian
+b e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 g7g6
+b e2e4 c7c5 g1f3 e7e6 d2d4 c5d4 f3d4 a7a6
+b e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6
+b e2e4 c7c5 g1f3 b8c6 d2d4 c5d4 f3d4 e7e5
+b e2e4 c7c5 g1f3 b8c6 f1b5 g7g6
+b e2e4 c7c5 g1f3 b8c6 f1b5 e7e6
+b e2e4 c7c5 g1f3 b8c6 f1b5 d7d6
+b e2e4 c7c5 g1f3 b8c6 d2d4 c5d4 f3d4 g8f6 b1c3 e7e5
+b e2e4 c7c5 f1c4 b8c6
+
+Nimzo indian
+b d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 d1c2 e8g8
+b d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 e2e3
+b d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 g1f3 b7b6
+b d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 a2a3 b4c3 b2c3 b7b6
+b d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 c1g5 c7c5 e2e3 d8a5
+
+3. Nf3, benoni
+b d2d4 g8f6 c2c4 e7e6 g1f3 c7c5
 
 
+Londonslop
+b d2d4 g8f6 c1f4 c7c5 e2e3 d8b6
+b d2d4 g8f6 c1f4 c7c5 c2c3 d8b6
+b d2d4 g8f6 c1f4 c7c5 c2c3 c5d4 c3d4 
 
-As Black
+d4 sidelines 2. Nf3 
+b d2d4 g8f6 g1f3 e7e6 c2c4 c7c5
+b d2d4 g8f6 g1f3 e7e6 c1f4 c7c5 e2e3 d8b6
 
-Froms Gambit
-b f2f4 e7e5 f4e5 d7d6 e5d6 f8d6
+Yo mama london
+b d2d4 g8f6 b1c3 e7e6 c1f4 c7c5
+b d2d4 g8f6 b1c3 e7e6 c1f4 f8b4
 
-Stafford Gambit
-b e2e4 e7e5 g1f3 g8f6 f3e5 b8c6 e5c6 d7c6 e4e5 f6e4
-b e2e4 e7e5 g1f3 g8f6 f3e5 b8c6 e5c6 d7c6 d2d3 f8c5 f1e2 h7h5
-b e2e4 e7e5 g1f3 g8f6 f3e5 b8c6 e5c6 d7c6 b1c3 f8c5 d2d3 f6g4
+For now I will still try the benoni sometimes against it but I think we really should only play the benoni after Nf3
+b d2d4 g8f6 b1c3 c7c5
 
-b e2e4 e7e5 g1f3 g8f6 f3e5 b8c6 e5c6 d7c6 b1c3 f8c5 f1e2 h7h5 h2h3 d8d4 e1g1 f6g4 h3g4 h5g4 g2g3 d4e5 g1g2 c5f2
-b e2e4 e7e5 g1f3 g8f6 f3e5 b8c6 e5c6 d7c6 b1c3 f8c5 f1e2 h7h5 h2h3 d8d4 e1g1 f6g4 e2g4
+Its also worth investigating strange french benoni lines since the knight on c3 changes things slightly, but I think going into the french is more sane
 
-b e2e4 e7e5 g1f3 g8f6 b1c3 f8c5 f3e5 b8c6 e5c6 d7c6
+b d2d4 g8f6 b1c3 e7e6 e2e4 c7c5 d4d5 d7d6
+b d2d4 g8f6 b1c3 e7e6 e2e4 d7d5 e4e5 f6d7 f2f4 c7c5 g1f3 b8c6
 
-Elephant Gambit
-#b e2e4 e7e5 g1f3 d7d5
+Grunfeld
+b d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 c4d5 f6d5 e2e4 d5c3 b2c3
+b d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 g1f3 f8g7 c4d5 f6d5 e2e4 d5c3 b2c3 c7c5
+b d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 g1f3 f8g7 c1g5 f6e4 c3e4 d5e4 f3d2 d8d4
+b d2d4 g8f6 c2c4 g7g6 b1c3 d7d5 g1f3 f8g7 c1g5 f6e4 g5f4 e4c3 b2c3
+b d2d4 g8f6 c2c4 g7g6 g1f3 f8g7 b1c3 d7d5 c4d5 f6d5 e2e4 d5c3 b2c3 c7c5
 
-Against d4 we play benoni/benko gambits/and similar lines with c5 structure
-Usually though we want to delay the immediate c5 to avoid boring positions until he commits his q bishop or c pawn
+Trompowsky with c5
+b d2d4 g8f6 c1g5 c7c5
 
+Smith Morra nf6
+b e2e4 c7c5 d2d4 c5d4 c2c3 g8f6 e4e5 f6d5
 
+Alapin
+b e2e4 c7c5 c2c3 g8f6 e4e5 f6d5
 
-Benko 
-b d2d4 g8f6 c2c4 c7c5 d4d5 b7b5 c4b5 a7a6
+Reverse Sicilian
+b c2c4 e7e5
 
-Modern benoni
-b d2d4 g8f6 c2c4 c7c5 d4d5 e7e6
-
-Other benonis and attempts to avoid it
-b d2d4 g8f6 c1f4 c7c5 e2e3 d8b6 
-b d2d4 g8f6 g1f3 g7g6 c2c4 c7c5
-b d2d4 g8f6 g1f3 g7g6 c2c4 c7c5
-b d2d4 g8f6 g1f3 g7g6 c1f4 c7c5
-b d2d4 g8f6 g1f3 g7g6 e2e3 f8g7 f1d3 c7c5
-b d2d4 g8f6 e2e3 g7g6
-b d2d4 g8f6 c2c3 g7g6
+English knight move order
+b g1f3 g8f6
