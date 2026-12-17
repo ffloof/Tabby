@@ -701,7 +701,7 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 	}
 	bestScore += BOOL(bestScore < -9000) // Mate distance/delay adjustment
 
-	if hash == tt.key || depth > int(tt.depth) || 3/float64(max(1, 1+2*int(tt.depth)-depth)) > rand.Float64() { // TODO: reduce
+	if board.ply == 0 || hash == tt.key || depth > int(tt.depth) || 3/float64(max(1, 1+2*int(tt.depth)-depth)) > rand.Float64() { // TODO: reduce
 		table[hash%hashsize] = entry{hash, bestMove, int16(bestScore), int8(depth), boundtype}
 	}
 
