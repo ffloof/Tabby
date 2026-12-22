@@ -154,9 +154,7 @@ func (board *Board) Edit(index int, newpiece int8) {
 }
 
 var patterns = [7][]int{
-	{},
-	{},
-	{N + N + W, N + N + E, S + S + W, S + S + E, E + E + N, E + E + S, W + W + N, W + W + S},
+	2: {N + N + W, N + N + E, S + S + W, S + S + E, E + E + N, E + E + S, W + W + N, W + W + S},
 	{N + W, N + E, S + W, S + E},
 	{N, S, E, W},
 	{N, S, E, W, N + W, N + E, S + W, S + E},
