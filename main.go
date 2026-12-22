@@ -503,17 +503,6 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 		}
 	}
 
-	// Widen failed aspiration windows before falling back to a full search.
-	if pv && tt.key == hash && alpha == -10000 && beta == 10000 && depth >= 8 {
-		cacheScore := int(tt.score)
-		for window := 20; window <= 320; window *= 2 {
-			aspirationScore := alphabeta(board, cacheScore-window, cacheScore+window, depth, nullallowed)
-			if cacheScore-window < aspirationScore && aspirationScore < cacheScore+window {
-				return aspirationScore
-			}
-		}
-	}
-
 	if depth == 0 && board.ply < 24 && board.attacked(board.kings[board.sidetomove], 1-board.sidetomove) {
 		depth, nullallowed = 1, false
 	}
@@ -806,8 +795,24 @@ func main() {
 				chosenMove := table[uciBoard.Hash()%hashsize].move
 
 				streak := 0.0
+				score := 0
 				for depth := 1; depth <= 100; depth++ {
-					score := alphabeta(&uciBoard, -10000, 10000, depth, true)
+					alpha, beta, cut := -10000, 10000, 0
+					if depth > 3 {
+						alpha, beta = score-10, score+10
+					}
+					for width := 10; ; width += width / 2 {
+						score = alphabeta(&uciBoard, alpha, beta, max(1, depth-cut), true)
+						if score <= alpha {
+							beta = (alpha + beta) / 2
+							alpha, cut = max(-10000, score-width), 0
+						} else if score >= beta {
+							beta = min(10000, score+width)
+							cut++
+						} else {
+							break
+						}
+					}
 					fmt.Println("info score cp", score, "depth", depth, "time", time.Now().UnixMilli()-start, "nodes", nodes, "pv", printpv(depth))
 
 					streak *= 0.666
