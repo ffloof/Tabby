@@ -357,13 +357,7 @@ func (board *Board) attacked(start int, attacker int8) bool {
 		}
 	}
 
-	for _, dir := range patterns[2] {
-		if board.squares[start+dir] == 4+attacker {
-			return true
-		}
-	}
-
-	return false
+	return slices.ContainsFunc(patterns[2], func(dir int) bool { return board.squares[start+dir] == 4+attacker })
 }
 
 func (board *Board) pawnRecaptures(target int8) bool {
