@@ -27,36 +27,37 @@ func BOOL(b bool) int { // golang for reasons unknown to me has no native way to
 	return 0
 }
 
-var e_material = []int{0, 89, 381, 419, 664, 1339, 0}
+var e_BishopPair = 11
+var e_material = []int{0, 90, 383, 419, 665, 1338, 0}
 var e_tempo = 15
-var e_passerKing = 4
-var e_passerRank = []int{0, 4, 3, 17, 49, 131, 213, 0}
+var e_passerKing = 8
+var e_passerRank = []int{0, 4, 3, 15, 50, 132, 215, 0}
 var e_phalanx = []int{7, 13}
 
-var e_egKingFile = []int{0, -55, -28, -12, 0, -8, -3, -35, -58, 0} //B
-var e_egKingRank = []int{13, 47, 56, 56, 61, 52, 39, 0}            //B
+var e_egKingFile = []int{0, -55, -29, -13, -1, -9, -3, -33, -57, 0} //B
+var e_egKingRank = []int{13, 47, 54, 54, 59, 52, 42, 2}             //B
 
-var e_mobility = []int{0, 45, 37, 26, 22, 13, -24}
+var e_mobility = []int{0, 43, 37, 24, 23, 13, -25}
 
-var e_altmaterial = []int{0, -48, 2, 11, -4, -1, 0}
-var e_shield = []int{0, 102, 100, 29, 24, 23, 13, 47, 25, 0}    //A
-var e_shieldbase = []int{0, -34, 24, 18, 14, 17, 30, 45, 4, 0}  //A
-var e_mgKingFile = []int{0, 17, 22, 39, 0, 74, 33, 114, 134, 0} //B
-var e_mgKingRank = []int{135, 102, 165, 24, -95, -85, -50, -1}  //B
-var e_pawnattacked = 98
+var e_altmaterial = []int{0, -50, 4, 15, -6, -2, 0}
+var e_shield = []int{0, 102, 100, 29, 24, 24, 13, 47, 26, 0}    //A
+var e_shieldbase = []int{0, -34, 24, 18, 14, 17, 31, 45, 5, 0}  //A
+var e_mgKingFile = []int{0, 17, 22, 39, 0, 74, 33, 115, 134, 0} //B
+var e_mgKingRank = []int{135, 102, 165, 24, -95, -85, -49, -1}  //B
+var e_pawnattacked = 97
 
-var e_risk = []int{2614, 850, 373, 157, 75, -51, -156, -208, -121}
-var phaseWeights = [14]int{0, -1, 9, 35, 51, 168, 31} //F 3 LOC
+var e_risk = []int{2374, 838, 370, 167, 84, -57, -177, -248, -167}
+var phaseWeights = [14]int{0, -1, 7, 33, 50, 169, 31} //F 3 LOC
 
 var e_table = [64]int{ // 20+ LOC
-	327, -667, 394, 498, 806, 903, 1151, 2217,
-	190, 428, 760, 589, 1098, 828, 1880, 1159,
-	502, 833, 865, 456, 1871, 1968, 2235, 752,
-	665, 634, 484, 1053, 1003, 1114, 759, 1192,
-	526, 340, 727, 1025, 1108, 713, 379, 420,
-	-69, 442, 634, 666, 699, 692, 884, 112,
-	-218, 379, 585, 526, 473, 860, 551, -20,
-	107, 288, 476, 257, 463, 780, 371, -533}
+	320, -674, 370, 495, 821, 905, 1191, 2237,
+	179, 414, 745, 560, 1097, 817, 1878, 1153,
+	473, 818, 855, 456, 1904, 1958, 2247, 772,
+	636, 608, 480, 1076, 1014, 1141, 737, 1197,
+	530, 325, 710, 992, 1059, 678, 380, 405,
+	-71, 432, 646, 645, 698, 710, 930, 105,
+	-199, 389, 569, 502, 467, 904, 560, 7,
+	158, 296, 474, 219, 431, 784, 412, -485}
 
 var weight_table = [2][4][120]int{}
 
@@ -271,6 +272,7 @@ func (board *Board) generate(capturesOnly bool, moves []Move) ([]Move, int) {
 		dynamics_weight += phaseWeights[piecetype] * int((board.pieceCount[piecetype*2+1] + board.pieceCount[piecetype*2]))
 	}
 
+	score += e_BishopPair * (BOOL(board.pieceCount[7] >= 2) - BOOL(board.pieceCount[6] >= 2))
 	score += e_egKingFile[board.kings[1]%10] + e_egKingRank[board.kings[1]/10-2]
 	score -= e_egKingFile[board.kings[0]%10] + e_egKingRank[7-(board.kings[0]/10-2)]
 	dynamic_score += e_mgKingFile[board.kings[1]%10] + e_mgKingRank[board.kings[1]/10-2]
