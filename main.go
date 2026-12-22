@@ -432,10 +432,9 @@ func (board *Board) play(move Move, copyBoard *Board) bool {
 			copyBoard.castleRights[copyBoard.sidetomove] = [2]bool{}
 		}
 
-		copyBoard.castleRights[0][0] = copyBoard.castleRights[0][0] && !(move.end == A8 || move.start == A8)
-		copyBoard.castleRights[0][1] = copyBoard.castleRights[0][1] && !(move.end == H8 || move.start == H8)
-		copyBoard.castleRights[1][0] = copyBoard.castleRights[1][0] && !(move.end == A1 || move.start == A1)
-		copyBoard.castleRights[1][1] = copyBoard.castleRights[1][1] && !(move.end == H1 || move.start == H1)
+		for i, corner := range [4]int8{A8, H8, A1, H1} {
+			copyBoard.castleRights[i/2][i%2] = copyBoard.castleRights[i/2][i%2] && move.start != corner && move.end != corner
+		}
 	}
 
 	if copyBoard.attacked(copyBoard.kings[copyBoard.sidetomove], 1-copyBoard.sidetomove) {
