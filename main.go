@@ -271,13 +271,11 @@ func (board *Board) generate(capturesOnly bool, moves []Move) ([]Move, int) {
 	}
 
 	score += e_BishopPair * (BOOL(board.pieceCount[7] >= 2) - BOOL(board.pieceCount[6] >= 2))
-	score += e_egKingFile[board.kings[1]%10] + e_egKingRank[board.kings[1]/10-2]
-	score -= e_egKingFile[board.kings[0]%10] + e_egKingRank[7-(board.kings[0]/10-2)]
-	dynamic_score += e_mgKingFile[board.kings[1]%10] + e_mgKingRank[board.kings[1]/10-2]
-	dynamic_score -= e_mgKingFile[board.kings[0]%10] + e_mgKingRank[7-(board.kings[0]/10-2)]
-
-	wkingfile := board.kings[1] % 10
-	bkingfile := board.kings[0] % 10
+	wkingfile, bkingfile := board.kings[1]%10, board.kings[0]%10
+	score += e_egKingFile[wkingfile] + e_egKingRank[board.kings[1]/10-2]
+	score -= e_egKingFile[bkingfile] + e_egKingRank[7-(board.kings[0]/10-2)]
+	dynamic_score += e_mgKingFile[wkingfile] + e_mgKingRank[board.kings[1]/10-2]
+	dynamic_score -= e_mgKingFile[bkingfile] + e_mgKingRank[7-(board.kings[0]/10-2)]
 
 	for i := -1; i <= 1; i++ {
 		dynamic_score += e_shieldbase[wkingfile+i] * BOOL(whiterear[wkingfile+i] == 6 || board.squares[board.kings[1]+N+i] == 7)
