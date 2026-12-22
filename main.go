@@ -598,12 +598,8 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 
 	for i := range moves {
 		// Selection sort
-		besti := i
-		for j := i; j < len(moves); j++ {
-			if priorities[besti] < priorities[j] {
-				besti = j
-			}
-		}
+		remaining := priorities[i:len(moves)]
+		besti := i + slices.Index(remaining, slices.Max(remaining))
 
 		nextMove := moves[besti]
 		quietPromotion := depth <= 0 && board.quietPromotion(nextMove)
