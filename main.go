@@ -579,7 +579,7 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 		}
 	}
 
-	quietsLeft := ((depth*depth - 2*depth + 4) >> BOOL(!improving)) + 1
+	quietsLeft := ((1 + depth*depth) >> BOOL(!improving)) + 1
 
 	legals := 0
 	var boundtype int8 = 1
@@ -601,7 +601,7 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 			break
 		}
 
-		if !pv && !board.inCheck && board.squares[nextMove.end] == 0 && legals != 0 && !quietPromotion {
+		if board.ply > 0 && bestScore > -9000 && board.squares[nextMove.end] == 0 && !quietPromotion {
 			if quietsLeft <= 0 {
 				break
 			}
