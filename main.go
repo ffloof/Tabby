@@ -541,8 +541,7 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 
 	// standpat
 	if depth <= 0 {
-		bestScore = staticEval
-		alpha = max(alpha, bestScore)
+		bestScore, alpha = staticEval, max(alpha, staticEval)
 		if bestScore >= beta {
 			return bestScore
 		}
