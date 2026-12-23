@@ -482,21 +482,20 @@ func (board *Board) quietPromotion(move Move) bool {
 	return board.squares[move.start]/2 == 1 && board.squares[move.end] == 0 && (move.end < A8+S || move.end > H1+N)
 }
 
-func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
-	pv := beta-alpha != 1
+func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool, skip ...Move) int {
+	pv, verifying := beta-alpha != 1, len(skip) != 0
 	nodes += 1
 	bestScore := -9999
 
 	hash := board.Hash()
-	tt := &table[hash%hashsize]
+	tt := table[hash%hashsize]
 
 	if board.ply != 0 && depth > 0 && slices.Contains(repetition, hash) {
 		return 0
 	}
 
-	if !pv && tt.key == hash && (int(tt.depth) >= depth || 0 >= depth) {
-		score := int(tt.score)
-		if tt.bound == 0 || tt.bound == 1 && score <= alpha || tt.bound == -1 && score >= beta {
+	if !verifying && !pv && tt.key == hash && (int(tt.depth) >= depth || 0 >= depth) {
+		if score := int(tt.score); tt.bound == 0 || tt.bound == 1 && score <= alpha || tt.bound == -1 && score >= beta {
 			return score
 		}
 	}
@@ -516,11 +515,11 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 	opponentWorsening := board.ply > 0 && nullallowed && staticEval+evals[board.ply-1] > 2*e_tempo
 
 	// Preserve fail-low moves: Simbelmyne PR217 (Sam Roelants, GPL-3.0).
-	var bestMove Move
-	if tt.key == hash {
+	bestMove, extension := Move{}, 0
+	if !verifying && tt.key == hash {
 		staticEval, bestMove = int(tt.score), tt.move
 	}
-	if depth > 3 && (tt.key != hash || board.ply > 0 && bestMove.start == bestMove.end) {
+	if !verifying && depth > 3 && (tt.key != hash || board.ply > 0 && bestMove.start == bestMove.end) {
 		depth--
 	}
 
@@ -534,7 +533,7 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 		depth++
 	}
 
-	if depth > 0 && !pv && !board.inCheck {
+	if !verifying && depth > 0 && !pv && !board.inCheck {
 		// Reverse futility pruning RFP
 		if staticEval-((20*depth*depth)+50-32*depth*BOOL(opponentWorsening)) > beta {
 			return staticEval
@@ -550,7 +549,15 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 		}
 	}
 
-	// Prunings that return should only happen above this
+	if depth >= 6 && board.ply > 0 && board.ply < min(24, 2*depth) && bestMove.start != 0 &&
+		tt.bound <= 0 && int(tt.depth) >= depth-3 && -9000+depth < staticEval && staticEval < 9000 {
+		cut := staticEval - depth
+		rival := alphabeta(board, cut-1, cut, (depth-1)/2, false, bestMove)
+		if rival >= cut && cut >= beta && beta > -9000 {
+			return cut
+		}
+		extension = BOOL(rival < cut) + BOOL(!pv && rival < cut-13) + BOOL(!pv && board.squares[bestMove.end] == 0 && rival < cut-40)
+	}
 	repetition = append(repetition, hash)
 
 	var priorities [256]int
@@ -558,7 +565,7 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 		priorities[i] = (int(board.squares[move.end]) * 1_000_000) + history[BOOL(board.squares[move.end] == 0)][board.squares[move.start]][move.end]
 
 		if tt.move.end == move.end && tt.move.start == move.start {
-			priorities[i] = 1_000_000_000
+			priorities[i] = 1_000_000_000 * (1 - 2*BOOL(verifying)) // Keep the excluded move out of history penalties.
 		}
 		if depth <= 0 && board.quietPromotion(move) {
 			priorities[i] = 1_000_000_001 // Search new quiet promotions before delta can stop captures.
@@ -594,7 +601,7 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 			quietsLeft -= 1
 		}
 
-		if !board.play(nextMove, &nextBoard) {
+		if verifying && nextMove == skip[0] || !board.play(nextMove, &nextBoard) {
 			continue
 		}
 
@@ -615,10 +622,8 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 
 		legals += 1
 
-		var score int
-
+		score, searchDepth := 0, depth-1+extension*BOOL(nextMove == tt.move)
 		if legals == 1 || depth <= 0 {
-			searchDepth := depth - 1
 			if quietPromotion && nextBoard.attacked(nextBoard.kings[nextBoard.sidetomove], board.sidetomove) {
 				searchDepth = 1 // A checking promotion needs all legal replies, including quiet evasions.
 			}
@@ -661,17 +666,17 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 
 	repetition = repetition[:len(repetition)-1]
 
-	if legals == 0 && depth > 0 && !board.inCheck {
+	if !verifying && legals == 0 && depth > 0 && !board.inCheck {
 		return 0
 	}
 
-	if depth > 0 && !board.inCheck && bestScore > -8000 && bestScore < 8000 && (bestMove == (Move{}) || board.squares[bestMove.end] == 0) && (boundtype == 0 || boundtype == 1 && bestScore < rawEval || boundtype == -1 && bestScore > rawEval) {
+	if !verifying && depth > 0 && !board.inCheck && bestScore > -8000 && bestScore < 8000 && (bestMove == (Move{}) || board.squares[bestMove.end] == 0) && (boundtype == 0 || boundtype == 1 && bestScore < rawEval || boundtype == -1 && bestScore > rawEval) {
 		target := max(-3072, min(3072, (bestScore-rawEval)*32))
 		*cell += int16((target - int(*cell)) * min(depth, 12) / 64)
 	}
 	bestScore += BOOL(bestScore < -9000) // Mate distance/delay adjustment
 
-	if board.ply == 0 || hash == tt.key || depth > int(tt.depth) || 3/float64(max(1, 1+2*int(tt.depth)-depth)) > rand.Float64() { // TODO: reduce
+	if !verifying && (board.ply == 0 || hash == tt.key || depth > int(tt.depth) || 3/float64(max(1, 1+2*int(tt.depth)-depth)) > rand.Float64()) { // TODO: reduce
 		table[hash%hashsize] = entry{hash, bestMove, int16(bestScore), int8(depth), boundtype}
 	}
 
