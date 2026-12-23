@@ -518,8 +518,7 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool) int {
 	// Preserve fail-low moves: Simbelmyne PR217 (Sam Roelants, GPL-3.0).
 	var bestMove Move
 	if tt.key == hash {
-		staticEval = int(tt.score)
-		bestMove = tt.move
+		staticEval, bestMove = int(tt.score), tt.move
 	}
 	if depth > 3 && (tt.key != hash || board.ply > 0 && bestMove.start == bestMove.end) {
 		depth--
