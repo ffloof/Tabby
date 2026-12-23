@@ -472,7 +472,7 @@ type entry struct {
 	bound int8
 }
 
-const hashsize = 16777216
+const hashsize = 1 << 20
 
 var table [hashsize]entry
 
