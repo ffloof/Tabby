@@ -67,6 +67,7 @@ var e_contempt = 0
 
 var Zobrist [16][120]uint64
 var nodes int = 0
+var spent [100][100]int
 
 const MAX_HISTORY = 256
 
@@ -622,6 +623,7 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool, skip ...M
 
 		legals += 1
 
+		before := nodes
 		score, searchDepth := 0, depth-1+extension*BOOL(nextMove == tt.move)
 		if legals == 1 || depth <= 0 {
 			if quietPromotion && nextBoard.attacked(nextBoard.kings[nextBoard.sidetomove], board.sidetomove) {
@@ -643,6 +645,9 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool, skip ...M
 			}
 		}
 
+		if board.ply == 0 {
+			spent[nextMove.start][nextMove.end] += nodes - before
+		}
 		bestScore = max(bestScore, score)
 
 		if score > alpha {
@@ -789,14 +794,14 @@ func main() {
 				clockField := [2]string{"btime", "wtime"}[uciBoard.sidetomove]
 				if clock := findAfter(clockField, args); len(clock) != 0 {
 					timeAlloc, _ = strconv.Atoi(clock[0])
-					timeAlloc /= 30
+					timeAlloc /= 20
 				}
 
 				nodes = 0
 				start := time.Now().UnixMilli()
 				chosenMove := table[uciBoard.Hash()%hashsize].move
 
-				streak := 0.0
+				clear(spent[:])
 				score := 0
 				for depth := 1; depth <= 100; depth++ {
 					alpha, beta, cut := -10000, 10000, 0
@@ -817,13 +822,10 @@ func main() {
 					}
 					fmt.Println("info score cp", score, "depth", depth, "time", time.Now().UnixMilli()-start, "nodes", nodes, "pv", printpv(depth))
 
-					streak *= 0.666
-					if chosenMove.start != table[uciBoard.Hash()%hashsize].move.start || chosenMove.end != table[uciBoard.Hash()%hashsize].move.end {
-						streak += 0.4
-					}
 					chosenMove = table[uciBoard.Hash()%hashsize].move
 
-					if score > 9000 || time.Now().UnixMilli()-start > int64(float64(timeAlloc)*(1+streak)) {
+					share := float64(spent[chosenMove.start][chosenMove.end]) / float64(nodes)
+					if score > 9000 || time.Now().UnixMilli()-start > int64(float64(timeAlloc)*(2-1.5*share)) {
 						break
 					}
 				}
