@@ -82,6 +82,7 @@ type Board struct {
 	enpassant    int
 	zobrist      uint64
 	recent       [2]Move
+	context      [4]uint16
 	mobilities   [2]int
 	castleRights [2][2]bool
 	sidetomove   int8
@@ -381,6 +382,7 @@ func (board *Board) Apply(move Move) *Board {
 func (board *Board) play(move Move, copyBoard *Board) bool {
 	*copyBoard = *board
 	copyBoard.recent = [2]Move{move, board.recent[0]}
+	copyBoard.context = [4]uint16{uint16(board.squares[move.start]-1)*100 + uint16(move.end), board.context[0], board.context[1], board.context[2]}
 
 	newEP := 0
 
@@ -479,6 +481,7 @@ const hashsize = 1 << 20
 var table [hashsize]entry
 
 var history [2][14][128]int
+var reply [1300][14][128]int
 
 func (board *Board) quietPromotion(move Move) bool {
 	return board.squares[move.start]/2 == 1 && board.squares[move.end] == 0 && (move.end < A8+S || move.end > H1+N)
@@ -565,9 +568,10 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool, skip ...M
 	repetition = append(repetition, hash)
 
 	var priorities [256]int
+	one, two, four := &reply[board.context[0]], &reply[board.context[1]], &reply[board.context[3]]
 	for i, move := range moves {
-		priorities[i] = (int(board.squares[move.end]) * 1_000_000) + history[BOOL(board.squares[move.end] == 0)][board.squares[move.start]][move.end]
-
+		p, to, victim := board.squares[move.start], move.end, board.squares[move.end]
+		priorities[i] = int(victim)*1_000_000 + history[BOOL(victim == 0)][p][to] + BOOL(victim == 0)*(2*(one[p][to]+two[p][to])+four[p][to])
 		if tt.move.end == move.end && tt.move.start == move.start {
 			priorities[i] = 1_000_000_000 * (1 - 2*BOOL(verifying)) // Keep the excluded move out of history penalties.
 		}
@@ -659,14 +663,13 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool, skip ...M
 
 		if score >= beta {
 			boundtype = -1
-
 			bonus := min(depth*depth, MAX_HISTORY)
-			hh := &history[BOOL(board.squares[nextMove.end] == 0)][board.squares[nextMove.start]][nextMove.end]
-			*hh += bonus - ((bonus * (*hh)) / MAX_HISTORY)
-
-			for m := 0; m < i; m++ {
-				hhm := &history[BOOL(board.squares[moves[m].end] == 0)][board.squares[moves[m].start]][moves[m].end]
-				*hhm -= (bonus + ((bonus * (*hhm)) / MAX_HISTORY))
+			rows := [2][]*[14][128]int{{&history[0]}, {&history[1], one, two, four}}
+			for j, m := range moves[:i+1] {
+				for _, row := range rows[BOOL(board.squares[m.end] == 0)] {
+					h := &row[board.squares[m.start]][m.end]
+					*h += BOOL(row != &reply[0]) * ((2*BOOL(j == i)-1)*bonus - bonus*(*h)/MAX_HISTORY)
+				}
 			}
 			break
 		}
@@ -763,7 +766,8 @@ func main() {
 			case "isready":
 				fmt.Println("readyok")
 			case "ucinewgame":
-				history = [2][14][128]int{}
+				clear(history[:])
+				clear(reply[:])
 				clear(residual[:])
 				clear(extraError[:])
 			case "print":
