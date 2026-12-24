@@ -624,7 +624,7 @@ func alphabeta(board *Board, alpha, beta, depth int, nullallowed bool, skip ...M
 		// Skip unpromising quiet piece moves, preserving checks and pawn moves.
 		if board.ply > 0 && !board.inCheck && depth > 0 && depth < 10 && bestScore > -9000 &&
 			board.squares[nextMove.end] == 0 && !board.quietPromotion(nextMove) && int(nextMove.end) != board.enpassant &&
-			evals[board.ply]+96*depth+history[1][board.squares[nextMove.start]][nextMove.end]*2+100 < alpha {
+			evals[board.ply]+112*depth+history[1][board.squares[nextMove.start]][nextMove.end]*2+100 < alpha {
 			continue
 		}
 
