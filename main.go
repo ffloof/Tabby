@@ -737,7 +737,7 @@ func main() {
 	if err == nil {
 		scanner := bufio.NewScanner(file)
 		for scanner.Scan() {
-			text := string(scanner.Text())
+			text := strings.TrimSpace(string(scanner.Text()))
 			fmt.Println("info string", text)
 			if len(text) > 2 && (string(text[0:2]) == "w " || string(text[0:2]) == "b ") {
 				bookBoard := FromFen("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")
